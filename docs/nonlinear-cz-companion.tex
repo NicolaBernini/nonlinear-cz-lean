@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,pdftitle={A Lean companion to the quadratic nonlinear Calderon--Zygmund estimate},pdfauthor={Nicola Bernini}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\release}{https://github.com/NicolaBernini/nonlinear-cz-lean/releases/tag/v0.1.0}
+\begin{document}
+{\small FORMALIZATION NOTE \hfill CODE RELEASE v0.1.0\par}
+\vspace{7pt}
+{\LARGE\bfseries A Lean companion to the quadratic\\[2pt]
+nonlinear Calder\'on--Zygmund estimate\par}
+\vspace{3pt}
+{\large Nicola Bernini\par}
+
+This independent pilot formalizes a conditional version of estimate (3.3) in Proposition 3.2 of
+De Filippis, Kuusi and Mingione's \emph{Nonlinear Calder\'on--Zygmund theorems}
+(\href{https://arxiv.org/abs/2612.00590v1}{arXiv:2612.00590v1}) in the case
+\(\delta=2\), \(s>0\), under explicit hypotheses. Quadratic refers to the
+estimate's exponent \(\delta\), not to the growth exponent \(p>1\).
+
+\paragraph{What Lean proves.}
+Write \(V=Du\) in the paper and \(F=a(V)\). From the weak equation
+\(-\operatorname{div}F=f\) and the inputs below, Lean checks the following
+bound (notation simplified):
+\[
+\operatorname{avg}_{B_R}\bigl(|DF|^2\bigr)
+\;\le\; \frac{C}{R^2}\operatorname{avg}_{B_{2R}}\bigl(|F-a_0|^2\bigr)
+       +C\operatorname{avg}_{B_{2R}}\bigl(|f|^2\bigr).
+\]
+Here averages are with respect to Lebesgue measure, \(DF\) is the weak flux Jacobian, \(a_0\) is the prescribed flux shift,
+and the formal statement gives an explicit nonnegative constant in terms of
+the dimension and the structural parameters.
+
+\paragraph{How the proof is split.}
+A weak chain rule handles composition with the finite family of Sobolev
+inputs. Density justifies the nonlinear test in (3.7). The trace identity
+and coercivity give (3.8); absorption yields the Caccioppoli inequality
+(3.10), and a quantitative cutoff localizes it to (3.3).
+\textbf{The Caccioppoli inequality is derived, not assumed.}
+
+\paragraph{What stays in the hypotheses.}
+The Lean theorem starts with bounded \(H^1\) gradient components and
+\(f\in L^2\) on \(B_{2R}\), the weak Hessian symmetry, a \(C^1\) flux, the
+pointwise structural comparisons, and a witness \(\xi\) with \(a(\xi)=a_0\).
+It does not establish the regularity in (3.2), derive those comparisons
+from the paper's original structure conditions, or prove surjectivity of
+the flux. It does not cover \(s=0\), other values of \(\delta\), or measure
+data. This is not a formalization of all of Proposition 3.2.
+
+\paragraph{Inspect or reproduce.}
+\href{\release}{GitHub release} \(\cdot\)
+\href{https://github.com/NicolaBernini/nonlinear-cz-lean/blob/v0.1.0/NonlinearCZ/QuadraticEstimate.lean\#L518}{\texttt{NonlinearCZ.conditionalQuadratic33}} \(\cdot\)
+\href{https://github.com/NicolaBernini/nonlinear-cz-lean/blob/v0.1.0/CORRESPONDENCE.md}{paper-to-Lean map}.
+The pinned build and axiom check run in CI; the endpoint uses only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The AI-assisted implementation builds on Mathlib and on CoarseGraining
+by Scott N.\ Armstrong and Tuomo Kuusi.
+\end{document}
