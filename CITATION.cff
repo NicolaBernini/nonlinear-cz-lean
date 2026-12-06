@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite this software for the Lean artifact and the cited preprint for the original mathematics."
+title: "A Lean formalization of a conditional Calderón–Zygmund estimate"
+type: software
+authors:
+  - family-names: Bernini
+    given-names: Nicola
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/NicolaBernini/nonlinear-cz-lean"
+references:
+  - type: article
+    title: "Nonlinear Calderón–Zygmund theorems"
+    authors:
+      - family-names: De Filippis
+        given-names: Cristiana
+      - family-names: Kuusi
+        given-names: Tuomo
+      - family-names: Mingione
+        given-names: Giuseppe
+    year: 2026
+    url: "https://arxiv.org/abs/2612.00590v1"

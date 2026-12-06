@@ -1,0 +1,11 @@
+name = "NonlinearCZ"
+version = "0.1.0"
+defaultTargets = ["NonlinearCZ"]
+
+[[require]]
+name = "CoarseGraining"
+git = "https://github.com/scottnarmstrong/CoarseGraining.git"
+rev = "310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be"
+
+[[lean_lib]]
+name = "NonlinearCZ"
